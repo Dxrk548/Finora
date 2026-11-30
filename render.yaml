@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: finora
+    runtime: node
+    plan: free
+    buildCommand: cd frontend && npm install --include=dev && npm run build && cd ../backend && npm install
+    startCommand: cd backend && npm start
+    healthCheckPath: /api/salud
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: AWS_REGION
+        value: us-east-2
+      - key: TABLA_USUARIOS
+        value: FinoraUsuarios
+      - key: TABLA_TRANSACCIONES
+        value: FinoraTransacciones
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AES_KEY
+        sync: false
+      - key: HMAC_KEY
+        sync: false
+      - key: JWT_SECRET
+        sync: false
